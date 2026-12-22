@@ -253,6 +253,18 @@ final class SessionController: ObservableObject {
         await loop.handle(utterance: text)
     }
 
+    /// Opened from HaydenOS (or any link): `stardive://start` starts listening; `stardive://do?text=…` starts a session
+    /// if none is running and runs that instruction as if it had been spoken. Risky steps still get the countdown.
+    func open(_ url: URL) async {
+        guard url.scheme == "stardive" else { return }
+        let text = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?
+            .first(where: { $0.name == "text" })?.value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !isRunning { await start() }
+        guard isRunning, url.host == "do", !text.isEmpty else { return }
+        log.add("from a link: \(text.prefix(80))")
+        await inject(utterance: text)
+    }
+
     /// Sends an unfinished transcript through the loop as if the user were still speaking. For tests.
     func inject(partial text: String) async {
         guard let loop, !text.isEmpty else { return }

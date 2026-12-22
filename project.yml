@@ -48,7 +48,12 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [audio]
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # The iPhone Duo is held open in landscape too.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # HaydenOS opens Stardive with stardive://start or stardive://do?text=<what to do>
+        CFBundleURLTypes:
+          - CFBundleURLName: stardive
+            CFBundleURLSchemes: [stardive]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(STARDIVE_BUNDLE_PREFIX).stardive

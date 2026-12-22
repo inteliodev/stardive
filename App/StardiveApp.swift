@@ -16,6 +16,8 @@ struct StardiveApp: App {
             ContentView()
                 .environmentObject(session)
                 .preferredColorScheme(.dark)
+                // HaydenOS: stardive://start listens; stardive://do?text=... starts and runs that instruction
+                .onOpenURL { url in Task { await session.open(url) } }
         }
     }
 }
